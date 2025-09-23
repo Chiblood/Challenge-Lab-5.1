@@ -35,8 +35,35 @@ public class Program
         int result = 0;
         foreach (int num in nums)
         {
-            result ^= num; // XOR operation
+            Console.WriteLine($"Checking number: {num}");
+            result = result ^ num; // XOR operation, returns 1 if the bits are different, otherwise returns 0
+            Console.WriteLine($"Intermediate result: {result}");
         }
         return result;
+
+        // Time Complexity: O(n) - We traverse the array once.
+        // Space Complexity: O(1) - We use a constant amount of space.
+
+        // dictionary approach
+        // Dictionary<int, int> counts = new Dictionary<int, int>();
+        // foreach (int num in nums)
+        // {
+        //     if (counts.ContainsKey(num))
+        //     {
+        //         counts[num]++;
+        //     }
+        //     else
+        //     {
+        //         counts[num] = 1;
+        //     }
+        // }
+        // foreach (var kvp in counts)
+        // {
+        //     if (kvp.Value == 1)
+        //     {
+        //         return kvp.Key;
+        //     }
+        // }
+        // return -1; // Should never reach here if input is valid
     }
 }
